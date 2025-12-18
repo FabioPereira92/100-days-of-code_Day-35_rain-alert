@@ -1,14 +1,15 @@
 import requests
+import os
 from twilio.rest import Client
 
 OWM_Endpoint = "https://api.openweathermap.org/data/2.5/forecast"
-api_key = "8231e19020c0f211a774fb9648cd22f2"
+api_key = os.environ.get("OWM_API_KEY")
 account_sid = "ACf81f123fed12d80eb3c2ecef794ef48f"
-auth_token = "f7dd65f752f308477aaf564f8f36284f"
+auth_token = os.environ.get("AUTH_TOKEN")
 
 weather_params = {
-    "lat": 51.507351,
-    "lon": -0.127758,
+    "lat": 38.722252,
+    "lon": -9.139337,
     "appid": api_key,
     "cnt": 4,
 }
@@ -26,7 +27,7 @@ if will_rain:
     client = Client(account_sid, auth_token)
     message = client.messages.create(
         body="It's going to rain today. Remember to bring an ☔",
-        from="+15017122661",
+        from_="+13192505064",
         to="+351936106191")
     print(message.status)
 
